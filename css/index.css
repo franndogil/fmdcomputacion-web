@@ -449,6 +449,14 @@
     .form-group select option { background: #1a1a1a; }
     /* .btn-form se estila en el bloque de botones de style.css */
     .btn-form { margin-top: .5rem; }
+    .form-legal {
+      margin-top: .9rem;
+      font-size: .78rem;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+    }
+    .form-legal a { color: var(--accent); text-decoration: none; }
+    .form-legal a:hover { text-decoration: underline; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {

@@ -1,0 +1,265 @@
+/* BASES Y CONDICIONES — el armazón de la página es .page-section (style.css) */
+
+.bases-meta {
+    color: rgba(255,255,255,0.5);
+    font-size: .9rem;
+}
+
+.bases-acciones {
+    margin-top: 1.75rem;
+}
+
+/* ─────────────────────────────────────────────
+   VIÑETAS
+   El mismo cuadradito inclinado del PDF, en el destacado y en las secciones.
+   ───────────────────────────────────────────── */
+
+.bases-destacado ul,
+.bases-seccion ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.bases-destacado li,
+.bases-seccion li {
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+.bases-destacado li::before,
+.bases-seccion li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .62em;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    transform: skewX(var(--skew));
+}
+
+/* ─────────────────────────────────────────────
+   BLOQUE DESTACADO (dos columnas)
+   ───────────────────────────────────────────── */
+
+.bases-destacado {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 2.25rem 2.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--r-md);
+}
+
+.bases-destacado h2 {
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+}
+
+.bases-destacado li {
+    font-size: .95rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.55;
+}
+
+/* ─────────────────────────────────────────────
+   ÍNDICE + CONTENIDO
+   ───────────────────────────────────────────── */
+
+.bases-layout {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.bases-indice {
+    position: sticky;
+    top: 110px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 1.4rem 1.25rem;
+}
+
+.bases-indice-titulo {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .9rem;
+}
+
+.bases-indice ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.bases-indice a {
+    display: flex;
+    gap: .7rem;
+    align-items: baseline;
+    padding: .45rem .5rem;
+    border-radius: var(--r-sm);
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: .88rem;
+    line-height: 1.35;
+    transition: color .2s, background .2s;
+}
+
+.bases-indice a span {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: .78rem;
+    flex-shrink: 0;
+}
+
+.bases-indice a:hover {
+    color: var(--text);
+    background: rgba(6,235,212,0.08);
+}
+
+/* ── Secciones ── */
+
+.bases-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+.bases-seccion {
+    /* El nav es fijo: que el título no quede tapado al saltar desde el índice */
+    scroll-margin-top: 110px;
+}
+
+.bases-seccion h2 {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    padding-bottom: .9rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bases-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 2.4rem;
+    padding: .2rem .55rem;
+    background: var(--accent);
+    color: #000;
+    font-size: .9rem;
+    font-weight: 900;
+    border-radius: var(--r-sm);
+    transform: skewX(var(--skew));
+}
+
+.bases-seccion h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.9rem 0 .75rem;
+    padding-left: .8rem;
+    border-left: 3px solid var(--accent);
+    line-height: 1.3;
+    scroll-margin-top: 110px;
+}
+
+.bases-seccion h2 + h3 {
+    margin-top: 0;
+}
+
+.bases-seccion p,
+.bases-seccion li {
+    font-size: .95rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+}
+
+.bases-seccion p + ul {
+    margin-top: .75rem;
+}
+
+.bases-seccion strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.bases-seccion a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.bases-seccion a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+
+    .bases-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    /* En el celular el índice va arriba y no queda fijo */
+    .bases-indice {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .bases-destacado {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .bases-destacado li,
+    .bases-seccion p,
+    .bases-seccion li {
+        font-size: .9rem;
+    }
+
+    .bases-contenido {
+        gap: 2.75rem;
+    }
+
+    .bases-seccion h2 {
+        font-size: 1.3rem;
+        gap: .7rem;
+    }
+
+    .bases-seccion h3 {
+        font-size: 1rem;
+        margin-top: 1.5rem;
+    }
+}

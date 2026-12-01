@@ -35,7 +35,8 @@
         { label: 'Servicios', href: '/servicios.html' },
         { label: 'Proyectos', href: '/proyectos.html' },
         { label: 'FAQs',      href: '/faqs.html' },
-        { label: 'Contacto',  href: '/index.html#contacto' }
+        { label: 'Contacto',  href: '/index.html#contacto' },
+        { label: 'Bases y condiciones', href: '/bases-y-condiciones.html' }
     ];
 
     var REDES = [
@@ -47,7 +48,7 @@
         { title: 'Email',     href: 'mailto:fmdcomputacion@gmail.com',           icon: 'email_white.png' }
     ];
 
-    var HORARIOS = 'Lunes a Viernes de 9:00 a 19:00<br>Sábados de 9:00 a 14:00';
+    var HORARIOS = 'Lunes a Viernes de 9:00 a 17:00<br>Sábados de 9:00 a 14:00';
 
     /* ── Página actual ── */
 
@@ -87,6 +88,8 @@
             return 'Hola Franco! Estuve viendo los servicios. Me pasa que';
         if (path.indexOf('/faqs.html') === 0)
             return 'Hola Franco! Leí las preguntas frecuentes y me quedó una duda:';
+        if (path.indexOf('/bases-y-condiciones') === 0)
+            return 'Hola Franco! Leí las bases y condiciones y me quedó una duda:';
         return 'Hola Franco! Te escribo desde la web. Me pasa que';
     }
 

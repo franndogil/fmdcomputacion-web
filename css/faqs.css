@@ -90,6 +90,15 @@
     transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
 }
 
+.faqs-answer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.faqs-answer a:hover {
+    text-decoration: underline;
+}
+
 .faq-card.open .faqs-answer {
     max-height: 400px;
     opacity: 1;

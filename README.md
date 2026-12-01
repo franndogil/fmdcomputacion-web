@@ -14,6 +14,7 @@ Sitio web de FMD Computación, mi marca personal de servicio técnico de computa
 - Slider de proyectos con navegación por botones, puntos indicadores y arrastre con el mouse.
 - Páginas de detalle por proyecto con carrusel de imágenes y visor tipo lightbox.
 - Página de preguntas frecuentes.
+- Página de bases y condiciones del servicio, con índice y PDF descargable.
 - Botones flotantes de WhatsApp y de acceso a servicios.
 - Menú de navegación responsive con versión móvil.
 - Panel de administración con inicio de sesión, dashboard y cierre de sesión.
@@ -146,6 +147,7 @@ fmd-web/
 ├── servicios.html             # Catálogo de servicios con filtros
 ├── proyectos.html             # Listado de proyectos
 ├── faqs.html                  # Preguntas frecuentes
+├── bases-y-condiciones.html   # Bases y condiciones (PDF en assets/)
 ├── favicon.ico
 ├── robots.txt
 ├── sitemap.xml
