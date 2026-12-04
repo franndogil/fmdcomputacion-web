@@ -21,18 +21,18 @@
 
     var WA = 'https://wa.me/5491128352176';
 
-    /* home: destino alternativo cuando ya estamos en la portada
-       (ahí Proyectos baja a la sección en vez de cambiar de página). */
+    /* home (opcional): destino alternativo cuando ya estamos en la portada,
+       por ejemplo '#proyectos' para bajar a la sección en vez de cambiar de página. */
     var NAV_LINKS = [
-        { label: 'Servicios', href: '/servicios.html' },
-        { label: 'Proyectos', href: '/proyectos.html', home: '#proyectos' },
+        { label: 'Precios',   href: '/servicios.html' },
+        { label: 'Proyectos', href: '/proyectos.html' },
         { label: 'Nosotros',  href: '/index.html#por-que' },
         { label: 'Sobre mí',  href: '/index.html#sobre-mi' },
         { label: 'Contacto',  href: '/index.html#contacto' }
     ];
 
     var FOOTER_LINKS = [
-        { label: 'Servicios', href: '/servicios.html' },
+        { label: 'Precios',   href: '/servicios.html' },
         { label: 'Proyectos', href: '/proyectos.html' },
         { label: 'FAQs',      href: '/faqs.html' },
         { label: 'Contacto',  href: '/index.html#contacto' },
@@ -62,7 +62,7 @@
         return link.home || link.href.replace('/index.html', '') || '#';
     }
 
-    /* Marca "Servicios" o "Proyectos" cuando estamos en esa sección
+    /* Marca "Precios" o "Proyectos" cuando estamos en esa sección
        (incluye las páginas de proyecto individuales). */
     function esActual(link) {
         if (link.href.indexOf('#') !== -1) return false;
