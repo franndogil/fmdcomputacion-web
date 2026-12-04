@@ -9,19 +9,22 @@
             precio: 35000      → se ve "$35.000"
      3. Actualizá ACTUALIZADO con el mes en curso.
 
-   OTRAS OPCIONES DE CADA SERVICIO
-     desde: true        muestra "desde" antes del precio. Sacalo (o poné
-                        false) cuando el precio sea fijo.
-     precio: 'Gratis'   un texto en vez de un número también vale
-                        ('Gratis', 'Según diagnóstico', etc.).
-     detalle            una línea de qué incluye. Corta: se lee de un vistazo.
-     nota               aclaración chiquita debajo (qué no incluye, etc.).
-                        Opcional: si no hace falta, no la pongas.
+   QUÉ PUEDE LLEVAR CADA PRECIO
+     precio: 35000        número → "$35.000"
+     precio: null         todavía sin precio → se ve "Consultar"
+     precio: 'Gratis'     un texto también vale ('Gratis', 'Según diagnóstico'…)
+     desde: true          agrega "desde" adelante. Sacalo cuando el precio sea fijo.
+     repuestos: true      agrega "+ repuestos" (el precio es solo mano de obra).
+     porHora: true        agrega "/ hora".
 
-   AGREGAR UN SERVICIO
-     Copiá un bloque { ... } entero del grupo que corresponda, pegalo
-     donde quieras que aparezca y cambiale los datos. Ojo con las comas
-     entre bloques.
+   CADA SERVICIO
+     nombre, detalle (una línea de qué incluye) y nota (aclaración chiquita,
+     opcional). Tiene un precio propio, o una lista de `variantes`, cada una
+     con su nombre y su precio (por ejemplo, teclado con o sin soldadura).
+
+   AGREGAR O SACAR UN SERVICIO
+     Copiá o borrá un bloque { ... } entero. Ojo con las comas entre bloques.
+     Si no hacés un trabajo, borralo: mejor que no aparezca a que diga "Consultar".
 
    Se inserta donde está el <script src="/js/precios.js"> en la página,
    igual que el nav y el footer de layout.js.
@@ -34,15 +37,15 @@
     /* ── Destacados: las tarjetas de arriba de todo ── */
     var DESTACADOS = [
         {
-            nombre: 'Asesoramiento',
-            precio: 'Gratis',
-            detalle: 'Te ayudamos a elegir qué comprar o qué mejorar según lo que realmente necesitás.'
-        },
-        {
-            nombre: 'Diagnóstico de PC',
+            nombre: 'Diagnóstico',
             precio: 25000,
             detalle: 'Revisamos el equipo a fondo y te explicamos qué tiene y cómo se soluciona.',
             nota: 'Si hacés la reparación con nosotros, no se cobra.'
+        },
+        {
+            nombre: 'Asesoramiento',
+            precio: 'Gratis',
+            detalle: 'Te ayudamos a elegir qué comprar o qué mejorar según lo que realmente necesitás.'
         },
         {
             nombre: 'Pago en efectivo',
@@ -52,65 +55,158 @@
         }
     ];
 
-    /* ── Listas con precio ── */
+    /* ── Listas con precio, por tipo de equipo ── */
     var GRUPOS = [
         {
-            id: 'software',
-            titulo: 'Software y sistema',
-            bajada: 'Para cuando la compu está lenta, se cuelga o hay que empezar de cero.',
+            id: 'pc',
+            titulo: 'PC de escritorio',
+            bajada: 'Mejoras, limpieza y armado de computadoras de escritorio.',
             servicios: [
                 {
-                    nombre: 'Limpieza de software y optimización',
-                    precio: 30000, desde: true,
-                    detalle: 'Sacamos virus, programas que sobran y todo lo que la ralentiza. Ideal si tarda en arrancar o se cuelga.'
+                    nombre: 'Cambio de componentes',
+                    detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
+                    variantes: [
+                        { nombre: 'Memoria RAM',               precio: 40000, desde: true, repuestos: true },
+                        { nombre: 'Disco HDD / SSD / NVMe',    precio: 40000, desde: true, repuestos: true },
+                        { nombre: 'Fuente',                    precio: 40000, desde: true, repuestos: true },
+                        { nombre: 'Placa de video',            precio: 40000, desde: true, repuestos: true },
+                        { nombre: 'Placa de red',              precio: 40000, desde: true, repuestos: true },
+                        { nombre: 'Otras placas PCI / PCI-E',  precio: 40000, desde: true, repuestos: true }
+                    ]
                 },
                 {
-                    nombre: 'Inicialización de equipo nuevo',
-                    precio: 60000, desde: true,
-                    detalle: 'Configuramos el sistema e instalamos lo necesario para que la uses desde el primer día.'
+                    nombre: 'Combos de actualización',
+                    detalle: 'Cambio de procesador y placa madre, con armado, configuración y pruebas.',
+                    variantes: [
+                        { nombre: 'Solo procesador',                       precio: null, repuestos: true },
+                        { nombre: 'Procesador + placa madre',              precio: null, repuestos: true },
+                        { nombre: 'Procesador + placa madre + memoria RAM', precio: null, repuestos: true }
+                    ]
                 },
                 {
-                    nombre: 'Formateo + backup + instalación de sistema operativo',
-                    precio: 85000, desde: true,
-                    detalle: 'Guardamos tus archivos y reinstalamos el sistema desde cero.',
-                    nota: 'No incluye licencias de software.'
+                    nombre: 'Limpieza y mantenimiento',
+                    detalle: 'Limpieza interna completa y pasta térmica nueva. Ideal si calienta, hace ruido o perdió rendimiento.',
+                    variantes: [
+                        { nombre: 'Limpieza + pasta térmica',                   precio: 60000, desde: true },
+                        { nombre: 'Limpieza + pasta térmica + placa de video',  precio: null },
+                        { nombre: 'Solo placa de video',                        precio: null }
+                    ]
                 },
                 {
-                    nombre: 'Migración del sistema a SSD',
-                    precio: 85000, desde: true,
-                    detalle: 'Pasamos todo al disco nuevo sin perder archivos ni configuraciones.',
-                    nota: 'El SSD se cobra aparte.'
-                },
-                {
-                    nombre: 'Recuperación de datos',
-                    precio: 'Según diagnóstico',
-                    detalle: 'Recuperamos archivos de discos dañados o sistemas que no arrancan.',
-                    nota: 'Si no recuperamos nada, pagás solo el diagnóstico.'
+                    nombre: 'Armado de PC',
+                    detalle: 'Elegimos los componentes según tu uso y presupuesto, y te la entregamos armada y probada.',
+                    precio: 110000, desde: true, repuestos: true
                 }
             ]
         },
         {
-            id: 'hardware',
-            titulo: 'Hardware y mantenimiento',
-            bajada: 'Limpieza, mejoras y armado de equipos.',
+            id: 'notebook',
+            titulo: 'Notebook',
+            bajada: 'Reparaciones, mejoras y limpieza de notebooks.',
             servicios: [
                 {
-                    nombre: 'Limpieza de hardware + pasta térmica',
-                    precio: 60000, desde: true,
-                    detalle: 'Limpieza interna completa y pasta térmica nueva. Ideal si calienta, hace ruido o perdió rendimiento.',
-                    nota: 'También en consolas, con cambio de thermal pads.'
+                    nombre: 'Cambio de componentes',
+                    detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
+                    variantes: [
+                        { nombre: 'Disco HDD / SSD / NVMe', precio: null, repuestos: true },
+                        { nombre: 'Memoria RAM',            precio: null, repuestos: true },
+                        { nombre: 'Placa Wi-Fi',            precio: null, repuestos: true }
+                    ]
                 },
                 {
-                    nombre: 'Actualización de hardware',
-                    precio: 40000, desde: true,
-                    detalle: 'Instalamos o cambiamos RAM, SSD, fuente o placa de video, y probamos que todo funcione.',
-                    nota: 'Los componentes se cobran aparte.'
+                    nombre: 'Cambio de pantalla',
+                    detalle: 'Si está rota, rayada o muestra líneas, la reemplazamos por una nueva.',
+                    variantes: [
+                        { nombre: 'Pantalla',        precio: null, repuestos: true },
+                        { nombre: 'Pantalla + flex', precio: null, repuestos: true }
+                    ]
                 },
                 {
-                    nombre: 'Armado de computadora',
-                    precio: 110000, desde: true,
-                    detalle: 'Elegimos los componentes según tu uso y presupuesto, y te la entregamos lista para usar.',
-                    nota: 'Los componentes se cobran aparte.'
+                    nombre: 'Cambio de teclado',
+                    variantes: [
+                        { nombre: 'Teclado sin soldadura', precio: null, repuestos: true },
+                        { nombre: 'Teclado soldado',       precio: null, repuestos: true }
+                    ]
+                },
+                {
+                    nombre: 'Cambio de batería',
+                    precio: null, repuestos: true
+                },
+                {
+                    nombre: 'Bisagras',
+                    detalle: 'Si la tapa se afloja, se cae sola o hace ruido al abrirla.',
+                    precio: null, repuestos: true
+                },
+                {
+                    nombre: 'Pin de carga',
+                    detalle: 'Si el cargador hace falso contacto o la notebook no carga.',
+                    variantes: [
+                        { nombre: 'Sin soldadura', precio: null, repuestos: true },
+                        { nombre: 'Soldado',       precio: null, repuestos: true }
+                    ]
+                },
+                {
+                    nombre: 'Limpieza y mantenimiento',
+                    detalle: 'Limpieza interna, pasta térmica nueva y salidas de aire destapadas. Ideal si calienta o hace ruido.',
+                    precio: 60000, desde: true
+                }
+            ]
+        },
+        {
+            id: 'software',
+            titulo: 'Software y datos',
+            bajada: 'Para cuando la compu está lenta, tiene virus o hay que empezar de cero.',
+            servicios: [
+                {
+                    nombre: 'Formateo e instalación de Windows',
+                    detalle: 'Sistema limpio, con drivers instalados y cada componente probado.',
+                    nota: 'No incluye licencias.',
+                    variantes: [
+                        { nombre: 'En el disco actual, sin backup',      precio: null },
+                        { nombre: 'En el disco actual, con backup',      precio: 85000, desde: true },
+                        { nombre: 'En un disco nuevo, sin backup',       precio: null, repuestos: true },
+                        { nombre: 'En un disco nuevo, con backup',       precio: null, repuestos: true }
+                    ]
+                },
+                {
+                    nombre: 'Inicialización de equipo nuevo',
+                    detalle: 'Configuramos el sistema e instalamos lo necesario para que la uses desde el primer día.',
+                    precio: 60000, desde: true
+                },
+                {
+                    nombre: 'Migración del sistema a SSD',
+                    detalle: 'Clonamos tu disco al SSD nuevo sin perder archivos ni configuraciones.',
+                    precio: 85000, desde: true, repuestos: true
+                },
+                {
+                    nombre: 'Migración de datos',
+                    detalle: 'Pasamos tus archivos de un equipo o disco a otro.',
+                    precio: null
+                },
+                {
+                    nombre: 'Instalación de programas',
+                    nota: 'No incluye licencias.',
+                    precio: null
+                },
+                {
+                    nombre: 'Limpieza de virus y optimización',
+                    detalle: 'Sacamos virus, programas que sobran y todo lo que la ralentiza. Ideal si tarda en arrancar o se cuelga.',
+                    precio: 30000, desde: true
+                },
+                {
+                    nombre: 'Recuperación de datos',
+                    detalle: 'Recuperamos archivos de discos dañados o sistemas que no arrancan.',
+                    nota: 'Si no recuperamos nada, pagás solo el diagnóstico.',
+                    precio: 'Según diagnóstico'
+                },
+                {
+                    nombre: 'Problemas de Wi-Fi y red',
+                    precio: null
+                },
+                {
+                    nombre: 'Impresoras',
+                    detalle: 'Instalación y problemas de impresión.',
+                    precio: null
                 }
             ]
         }
@@ -149,11 +245,11 @@
     /* ── Condiciones (resumen de /bases-y-condiciones.html) ──
        Si cambian las bases, revisá que esto siga diciendo lo mismo. */
     var CONDICIONES = [
-        'Los precios son de mano de obra. Los repuestos se cobran al costo de compra, sin recargo.',
         'Te pasamos el presupuesto antes de arrancar y no hacemos nada sin tu aprobación.',
         'Aceptamos efectivo, transferencia y Mercado Pago. En efectivo tenés 10% de descuento sobre la mano de obra (no incluye repuestos ni materiales).',
         '30 días de garantía sobre el trabajo realizado.',
         'Diagnóstico en hasta 48 h hábiles, y reparación en hasta 48 h hábiles desde que aprobás el presupuesto.',
+        'Hacé una copia de tus datos antes de dejarnos el equipo, o pedinos el backup como servicio adicional.',
         'La atención a domicilio tiene un costo adicional por la visita.'
     ];
 
@@ -171,26 +267,34 @@
         return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     }
 
-    function precioHTML(s) {
-        if (typeof s.precio !== 'number') return '<span class="precio-texto">' + esc(s.precio) + '</span>';
-        return (s.desde ? '<span class="precio-desde">desde</span> ' : '') + plata(s.precio);
+    function precioHTML(p) {
+        if (p.precio === null || p.precio === undefined)
+            return '<span class="precio-consultar">Consultar</span>';
+        if (typeof p.precio !== 'number')
+            return '<span class="precio-texto">' + esc(p.precio) + '</span>';
+        return (p.desde ? '<span class="precio-desde">desde</span> ' : '') +
+               plata(p.precio) +
+               (p.porHora ? '<span class="precio-extra"> / hora</span>' : '') +
+               (p.repuestos ? '<span class="precio-extra"> + repuestos</span>' : '');
     }
 
     /* Mensaje abierto, como el resto del sitio: la persona completa la frase. */
-    function wa(nombre, cierre) {
-        var texto = 'Hola Franco! Vengo por "' + nombre + '". ' + (cierre || 'Lo que necesito es');
+    function wa(nombre, grupo) {
+        var texto = 'Hola Franco! Vengo por "' + nombre + '"' + (grupo ? ' (' + grupo + ')' : '') + '. Lo que necesito es';
         return (window.FMD ? FMD.wa : 'https://wa.me/5491128352176') + '?text=' + encodeURIComponent(texto);
     }
 
-    function botonWA(nombre) {
-        return '<a class="precio-wa" href="' + wa(nombre) + '" target="_blank" rel="noopener" ' +
+    function botonWA(nombre, grupo) {
+        return '<a class="precio-wa" href="' + wa(nombre, grupo) + '" target="_blank" rel="noopener" ' +
                   'aria-label="Consultar por WhatsApp: ' + esc(nombre) + '" title="Consultar por WhatsApp">' +
                    '<img src="/assets/icons/whatsapp_white.png" alt="" width="18" height="18" loading="lazy" decoding="async">' +
                '</a>';
     }
 
-    function notaHTML(s) {
-        return s.nota ? '<p class="precio-nota">' + esc(s.nota) + '</p>' : '';
+    function textosHTML(s, etiqueta) {
+        return '<' + etiqueta + ' class="precio-nombre">' + esc(s.nombre) + '</' + etiqueta + '>' +
+               (s.detalle ? '<p class="precio-detalle">' + esc(s.detalle) + '</p>' : '') +
+               (s.nota ? '<p class="precio-nota">' + esc(s.nota) + '</p>' : '');
     }
 
     function destacadosHTML() {
@@ -200,17 +304,27 @@
                            '<h2 class="precio-nombre">' + esc(s.nombre) + '</h2>' +
                            '<div class="precio-valor">' + precioHTML(s) + '</div>' +
                        '</div>' +
-                       '<p class="precio-detalle">' + esc(s.detalle) + '</p>' +
-                       notaHTML(s) +
+                       (s.detalle ? '<p class="precio-detalle">' + esc(s.detalle) + '</p>' : '') +
+                       (s.nota ? '<p class="precio-nota">' + esc(s.nota) + '</p>' : '') +
                    '</div>';
         }).join('') + '</div>';
     }
 
     function saltosHTML() {
         var todos = GRUPOS.concat([PROYECTOS]);
-        return '<nav class="precios-saltos" aria-label="Grupos de servicios">' + todos.map(function (g) {
-            return '<a class="filtro-btn" href="#' + g.id + '"><span>' + esc(g.titulo) + '</span></a>';
-        }).join('') + '</nav>';
+        return '<div class="precios-saltos-wrap">' +
+                   '<p class="precios-saltos-pregunta">¿Qué equipo es?</p>' +
+                   '<nav class="precios-saltos" aria-label="Grupos de servicios">' + todos.map(function (g) {
+                       return '<a class="filtro-btn" href="#' + g.id + '"><span>' + esc(g.titulo) + '</span></a>';
+                   }).join('') + '</nav>' +
+               '</div>';
+    }
+
+    function leyendaHTML() {
+        return '<p class="precios-leyenda">' +
+                   '<strong>+ repuestos:</strong> el precio es de mano de obra; los repuestos se cobran al costo de compra, sin recargo. ' +
+                   '<strong>Consultar:</strong> escribinos y te pasamos el precio para tu equipo.' +
+               '</p>';
     }
 
     function cabeceraHTML(g, extra) {
@@ -221,22 +335,33 @@
                '</div>';
     }
 
-    function grupoHTML(g) {
-        var filas = g.servicios.map(function (s) {
+    function servicioHTML(s, g) {
+        if (!s.variantes) {
             return '<li class="precio-item">' +
-                       '<div class="precio-info">' +
-                           '<h3 class="precio-nombre">' + esc(s.nombre) + '</h3>' +
-                           '<p class="precio-detalle">' + esc(s.detalle) + '</p>' +
-                           notaHTML(s) +
-                       '</div>' +
+                       '<div class="precio-info">' + textosHTML(s, 'h3') + '</div>' +
                        '<div class="precio-valor">' + precioHTML(s) + '</div>' +
-                       botonWA(s.nombre) +
+                       botonWA(s.nombre, g.titulo) +
+                   '</li>';
+        }
+        var variantes = s.variantes.map(function (v) {
+            return '<li class="precio-variante">' +
+                       '<span class="precio-variante-nombre">' + esc(v.nombre) + '</span>' +
+                       '<span class="precio-valor">' + precioHTML(v) + '</span>' +
                    '</li>';
         }).join('');
+        return '<li class="precio-item precio-item--variantes">' +
+                   '<div class="precio-info">' + textosHTML(s, 'h3') + '</div>' +
+                   botonWA(s.nombre, g.titulo) +
+                   '<ul class="precio-variantes">' + variantes + '</ul>' +
+               '</li>';
+    }
 
+    function grupoHTML(g) {
         return '<section class="precio-grupo" id="' + g.id + '" aria-labelledby="titulo-' + g.id + '">' +
                    cabeceraHTML(g) +
-                   '<ul class="precio-lista">' + filas + '</ul>' +
+                   '<ul class="precio-lista">' +
+                       g.servicios.map(function (s) { return servicioHTML(s, g); }).join('') +
+                   '</ul>' +
                '</section>';
     }
 
@@ -247,8 +372,7 @@
                 ? '<a class="proyecto-ejemplo" href="' + s.proyecto.href + '">Ver proyecto: ' + esc(s.proyecto.label) + ' →</a>'
                 : '';
             return '<div class="proyecto-card">' +
-                       '<h3 class="precio-nombre">' + esc(s.nombre) + '</h3>' +
-                       '<p class="precio-detalle">' + esc(s.detalle) + '</p>' +
+                       textosHTML(s, 'h3') +
                        ejemplo +
                        '<a class="btn-secondary btn-block" href="' + wa(s.nombre) + '" target="_blank" rel="noopener">' +
                            '<span>Pedir presupuesto</span>' +
@@ -275,6 +399,7 @@
         return '<p class="precios-actualizado">Precios actualizados a ' + esc(ACTUALIZADO) + '</p>' +
                destacadosHTML() +
                saltosHTML() +
+               leyendaHTML() +
                GRUPOS.map(grupoHTML).join('') +
                proyectosHTML() +
                condicionesHTML();
@@ -284,7 +409,8 @@
        Los manda al grupo que corresponde en vez de dejarlos arriba. */
     var CAT_A_GRUPO = {
         software: 'software', recuperacion: 'software',
-        hardware: 'hardware', armado: 'hardware', limpieza: 'hardware', reparacion: 'hardware',
+        hardware: 'pc', armado: 'pc', limpieza: 'pc', reparacion: 'pc',
+        notebook: 'notebook',
         redes: 'proyectos', web: 'proyectos'
     };
 

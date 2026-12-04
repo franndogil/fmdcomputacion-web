@@ -52,6 +52,16 @@
   color: rgba(255,255,255,0.55);
 }
 .precio-texto { font-size: .95rem; }
+.precio-extra {
+  font-size: .75rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+}
+.precio-consultar {
+  font-size: .9rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+}
 
 /* ── Destacados ── */
 .precios-destacados {
@@ -74,6 +84,19 @@
 }
 
 /* ── Saltos a cada grupo ── */
+.precios-saltos-pregunta {
+  font-size: .85rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: .6rem;
+}
+.precios-leyenda {
+  font-size: .82rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin-top: -1.5rem;
+}
+.precios-leyenda strong { color: rgba(255,255,255,0.8); }
 .precios-saltos {
   display: flex;
   flex-wrap: wrap;
@@ -148,6 +171,26 @@
   border-color: #25d366;
 }
 .precio-wa img { width: 18px; height: 18px; object-fit: contain; }
+
+/* Servicio con variantes: título arriba, una fila por variante */
+.precio-item--variantes { grid-template-columns: 1fr auto; }
+.precio-variantes {
+  grid-column: 1 / -1;
+  list-style: none;
+  border-left: 2px solid var(--border);
+  margin-top: -.4rem;
+}
+.precio-variante {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .45rem 0 .45rem 1rem;
+  font-size: .92rem;
+}
+.precio-variante + .precio-variante { border-top: 1px dashed rgba(255,255,255,0.07); }
+.precio-variante-nombre { color: rgba(255,255,255,0.85); }
+.precio-variante .precio-valor { font-size: 1rem; }
 
 /* ── Proyectos a medida ── */
 .proyectos-medida {
@@ -244,6 +287,15 @@
     gap: .75rem 1rem;
     padding: 1rem 1.1rem;
   }
+  .precio-item--variantes {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "info wa"
+      "var  var";
+  }
+  .precio-variantes { grid-area: var; }
+  .precio-variante { font-size: .85rem; }
+  .precio-variante .precio-valor { font-size: .92rem; }
   .precio-info  { grid-area: info; }
   .precio-item .precio-valor { grid-area: valor; text-align: left; }
   .precio-wa    { grid-area: wa; }
