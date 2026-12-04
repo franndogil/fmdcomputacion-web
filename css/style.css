@@ -1,19 +1,19 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-      --bg:      #000000;
-      --bg2:     #3a3a3a;
-      --text:    #ffffff;
+      --bg:      #0d1214;
+      --bg2:     #121a1d;
+      --text:    #e9eef0;
       --accent:  #06ebd4;
       --accent2: #04b8a8;
-      --card:    #1a1a1a;
+      --card:    #172024;
       --border:  rgba(6,235,212,0.2);
 
       /* Variantes del fondo: nav translúcido, botones flotantes sobre
          imágenes y el fondo detrás de fotos que todavía no cargaron. */
-      --nav-bg:   rgba(0,0,0,0.88);
-      --glass-bg: rgba(26,26,26,0.92);
-      --media-bg: #111111;
+      --nav-bg:   rgba(13,18,20,0.88);
+      --glass-bg: rgba(23,32,36,0.92);
+      --media-bg: #081012;
 
       /* Inclinación de botones, chips y paneles */
       --skew: -9deg;
