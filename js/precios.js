@@ -50,7 +50,7 @@
         },
         {
             nombre: 'Diagnóstico',
-            precio: 25000,
+            precio: 35000,
             detalle: 'Revisamos el equipo a fondo y te explicamos qué tiene y cómo se soluciona.',
             nota: 'Si hacés la reparación con nosotros, no se cobra.'
         },
