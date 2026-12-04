@@ -74,12 +74,12 @@
                     nombre: 'Cambio de componentes',
                     detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
                     variantes: [
-                        { nombre: 'Memoria RAM',               precio: 40000, repuestos: true },
-                        { nombre: 'Disco HDD / SSD / NVMe',    precio: 40000, repuestos: true },
-                        { nombre: 'Fuente',                    precio: 40000, repuestos: true },
-                        { nombre: 'Placa de video',            precio: 40000, repuestos: true },
-                        { nombre: 'Placa de red',              precio: 40000, repuestos: true },
-                        { nombre: 'Otras placas PCI / PCI-E',  precio: 40000, repuestos: true }
+                        { nombre: 'Memoria RAM',               precio: 49000, repuestos: true },  // AIFOS
+                        { nombre: 'Disco HDD / SSD / NVMe',    precio: 49000, repuestos: true },  // AIFOS
+                        { nombre: 'Fuente',                    precio: 49000, repuestos: true },  // AIFOS
+                        { nombre: 'Placa de video',            precio: 49000, repuestos: true },  // AIFOS
+                        { nombre: 'Placa de red',              precio: 49000, repuestos: true },  // AIFOS
+                        { nombre: 'Otras placas PCI / PCI-E',  precio: 49000, repuestos: true },  // AIFOS
                     ]
                 },
                 {
@@ -95,7 +95,7 @@
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna completa y pasta térmica nueva. Ideal si calienta, hace ruido o perdió rendimiento.',
                     variantes: [
-                        { nombre: 'Limpieza + pasta térmica',                   precio: 60000 },
+                        { nombre: 'Limpieza + pasta térmica',                   precio: 79000 },  // AIFOS
                         { nombre: 'Limpieza + pasta térmica + placa de video',  precio: 92000 },  // AIFOS
                         { nombre: 'Solo placa de video',                        precio: 26000 }  // AIFOS
                     ]
@@ -103,7 +103,7 @@
                 {
                     nombre: 'Armado de PC',
                     detalle: 'Elegimos los componentes según tu uso y presupuesto, y te la entregamos armada y probada.',
-                    precio: 110000, repuestos: true
+                    precio: 92000, repuestos: true  // AIFOS
                 }
             ]
         },
@@ -157,7 +157,7 @@
                 {
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna, pasta térmica nueva y salidas de aire destapadas. Ideal si calienta o hace ruido.',
-                    precio: 60000
+                    precio: 79000  // AIFOS
                 }
             ]
         },
@@ -171,11 +171,18 @@
                     detalle: 'Sistema limpio, con drivers instalados y cada componente probado.',
                     nota: 'No incluye licencias.',
                     variantes: [
-                        { nombre: 'En el disco actual, sin backup',      precio: 67000 },  // AIFOS
-                        { nombre: 'En el disco actual, con backup',      precio: 85000 },
-                        { nombre: 'En un disco nuevo, sin backup',       precio: 114000, repuestos: true },  // AIFOS
-                        { nombre: 'En un disco nuevo, con backup',       precio: 144000, repuestos: true }  // AIFOS
+                        { nombre: 'En el disco actual, sin backup',               precio: 67000 },  // AIFOS
+                        { nombre: 'En el disco actual, con backup de hasta 50 GB',  precio: 97000 },  // AIFOS
+                        { nombre: 'En el disco actual, con backup de hasta 500 GB', precio: 137000 },  // AIFOS
+                        { nombre: 'En un disco nuevo, sin backup',                precio: 114000, repuestos: true },  // AIFOS
+                        { nombre: 'En un disco nuevo, con backup de hasta 50 GB',   precio: 144000, repuestos: true },  // AIFOS
+                        { nombre: 'En un disco nuevo, con backup de hasta 500 GB',  precio: 184000, repuestos: true }  // AIFOS
                     ]
+                },
+                {
+                    nombre: 'Instalación de macOS',
+                    nota: 'No incluye licencias ni aplicaciones pagas.',
+                    precio: 70000  // AIFOS
                 },
                 {
                     nombre: 'Inicialización de equipo nuevo',
@@ -183,13 +190,14 @@
                     precio: 60000
                 },
                 {
-                    nombre: 'Migración del sistema a SSD',
+                    nombre: 'Migración del sistema a SSD (clonado de disco)',
                     detalle: 'Clonamos tu disco al SSD nuevo sin perder archivos ni configuraciones.',
-                    precio: 85000, repuestos: true
+                    precio: 102000, repuestos: true  // AIFOS
                 },
                 {
                     nombre: 'Migración de datos',
                     detalle: 'Pasamos tus archivos de un equipo o disco a otro.',
+                    nota: 'Hasta 1 TB de datos.',
                     precio: 102000  // AIFOS
                 },
                 {
@@ -198,15 +206,19 @@
                     precio: 38000  // AIFOS
                 },
                 {
-                    nombre: 'Limpieza de virus y optimización',
-                    detalle: 'Sacamos virus, programas que sobran y todo lo que la ralentiza. Ideal si tarda en arrancar o se cuelga.',
-                    precio: 30000
-                },
-                {
                     nombre: 'Recuperación de datos',
                     detalle: 'Recuperamos archivos de discos dañados o sistemas que no arrancan.',
                     nota: 'Si no recuperamos nada, pagás solo el diagnóstico.',
-                    precio: 'Según diagnóstico'
+                    precio: 59000, porHora: true  // AIFOS
+                },
+                {
+                    nombre: 'Limpieza de virus y malware',
+                    precio: 59000, porHora: true  // AIFOS
+                },
+                {
+                    nombre: 'Optimización de Windows',
+                    detalle: 'Sacamos programas que sobran y todo lo que la ralentiza. Ideal si tarda en arrancar o se cuelga.',
+                    precio: 59000, porHora: true  // AIFOS
                 },
                 {
                     nombre: 'Problemas de Wi-Fi y red',
