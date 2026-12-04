@@ -44,15 +44,15 @@
     /* ── Destacados: las tarjetas de arriba de todo ── */
     var DESTACADOS = [
         {
+            nombre: 'Asesoramiento',
+            precio: 'Gratis',
+            detalle: 'Te ayudamos a elegir qué comprar o qué mejorar según lo que realmente necesitás.'
+        },
+        {
             nombre: 'Diagnóstico',
             precio: 25000,
             detalle: 'Revisamos el equipo a fondo y te explicamos qué tiene y cómo se soluciona.',
             nota: 'Si hacés la reparación con nosotros, no se cobra.'
-        },
-        {
-            nombre: 'Asesoramiento',
-            precio: 'Gratis',
-            detalle: 'Te ayudamos a elegir qué comprar o qué mejorar según lo que realmente necesitás.'
         },
         {
             nombre: 'Pago en efectivo',
