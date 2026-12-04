@@ -7,7 +7,7 @@
        página (por ejemplo el breadcrumb de los proyectos) se volvía fijo. */
     #main-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(0,0,0,0.88);
+      background: var(--nav-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);

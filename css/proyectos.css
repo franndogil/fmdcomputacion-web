@@ -42,7 +42,7 @@
     position: relative;
     aspect-ratio: 16/9;
     overflow: hidden;
-    background: #111;
+    background: var(--media-bg);
 }
 
 .project-thumb img {
