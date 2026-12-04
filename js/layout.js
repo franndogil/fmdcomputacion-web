@@ -22,9 +22,9 @@
     var WA = 'https://wa.me/5491128352176';
 
     /* home: destino alternativo cuando ya estamos en la portada
-       (ahí Servicios y Proyectos bajan a la sección en vez de cambiar de página). */
+       (ahí Proyectos baja a la sección en vez de cambiar de página). */
     var NAV_LINKS = [
-        { label: 'Servicios', href: '/servicios.html', home: '#servicios' },
+        { label: 'Servicios', href: '/servicios.html' },
         { label: 'Proyectos', href: '/proyectos.html', home: '#proyectos' },
         { label: 'Nosotros',  href: '/index.html#por-que' },
         { label: 'Sobre mí',  href: '/index.html#sobre-mi' },
