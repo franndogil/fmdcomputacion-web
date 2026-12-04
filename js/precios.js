@@ -13,14 +13,21 @@
      precio: 35000        número → "$35.000"
      precio: null         todavía sin precio → se ve "Consultar"
      precio: 'Gratis'     un texto también vale ('Gratis', 'Según diagnóstico'…)
-     desde: true          agrega "desde" adelante. Sacalo cuando el precio sea fijo.
      repuestos: true      agrega "+ repuestos" (el precio es solo mano de obra).
      porHora: true        agrega "/ hora".
+
+   TOGGLE ESCRITORIO / NOTEBOOK
+     Los grupos que tienen `equipo` se eligen con el toggle de arriba y se
+     ve uno a la vez. Los que no lo tienen (Software y datos) se ven siempre.
 
    CADA SERVICIO
      nombre, detalle (una línea de qué incluye) y nota (aclaración chiquita,
      opcional). Tiene un precio propio, o una lista de `variantes`, cada una
      con su nombre y su precio (por ejemplo, teclado con o sin soldadura).
+
+   PRECIOS DE REFERENCIA
+     Los que terminan en `// AIFOS` son los de aifosinformatica.com.ar,
+     cargados para arrancar. Cambialos por los tuyos y borrá el comentario.
 
    AGREGAR O SACAR UN SERVICIO
      Copiá o borrá un bloque { ... } entero. Ojo con las comas entre bloques.
@@ -59,6 +66,7 @@
     var GRUPOS = [
         {
             id: 'pc',
+            equipo: 'Escritorio',   /* texto del botón del toggle */
             titulo: 'PC de escritorio',
             bajada: 'Mejoras, limpieza y armado de computadoras de escritorio.',
             servicios: [
@@ -66,41 +74,42 @@
                     nombre: 'Cambio de componentes',
                     detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
                     variantes: [
-                        { nombre: 'Memoria RAM',               precio: 40000, desde: true, repuestos: true },
-                        { nombre: 'Disco HDD / SSD / NVMe',    precio: 40000, desde: true, repuestos: true },
-                        { nombre: 'Fuente',                    precio: 40000, desde: true, repuestos: true },
-                        { nombre: 'Placa de video',            precio: 40000, desde: true, repuestos: true },
-                        { nombre: 'Placa de red',              precio: 40000, desde: true, repuestos: true },
-                        { nombre: 'Otras placas PCI / PCI-E',  precio: 40000, desde: true, repuestos: true }
+                        { nombre: 'Memoria RAM',               precio: 40000, repuestos: true },
+                        { nombre: 'Disco HDD / SSD / NVMe',    precio: 40000, repuestos: true },
+                        { nombre: 'Fuente',                    precio: 40000, repuestos: true },
+                        { nombre: 'Placa de video',            precio: 40000, repuestos: true },
+                        { nombre: 'Placa de red',              precio: 40000, repuestos: true },
+                        { nombre: 'Otras placas PCI / PCI-E',  precio: 40000, repuestos: true }
                     ]
                 },
                 {
                     nombre: 'Combos de actualización',
                     detalle: 'Cambio de procesador y placa madre, con armado, configuración y pruebas.',
                     variantes: [
-                        { nombre: 'Solo procesador',                       precio: null, repuestos: true },
-                        { nombre: 'Procesador + placa madre',              precio: null, repuestos: true },
-                        { nombre: 'Procesador + placa madre + memoria RAM', precio: null, repuestos: true }
+                        { nombre: 'Solo procesador',                       precio: 118000, repuestos: true },  // AIFOS
+                        { nombre: 'Procesador + placa madre',              precio: 118000, repuestos: true },  // AIFOS
+                        { nombre: 'Procesador + placa madre + memoria RAM', precio: 118000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna completa y pasta térmica nueva. Ideal si calienta, hace ruido o perdió rendimiento.',
                     variantes: [
-                        { nombre: 'Limpieza + pasta térmica',                   precio: 60000, desde: true },
-                        { nombre: 'Limpieza + pasta térmica + placa de video',  precio: null },
-                        { nombre: 'Solo placa de video',                        precio: null }
+                        { nombre: 'Limpieza + pasta térmica',                   precio: 60000 },
+                        { nombre: 'Limpieza + pasta térmica + placa de video',  precio: 92000 },  // AIFOS
+                        { nombre: 'Solo placa de video',                        precio: 26000 }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Armado de PC',
                     detalle: 'Elegimos los componentes según tu uso y presupuesto, y te la entregamos armada y probada.',
-                    precio: 110000, desde: true, repuestos: true
+                    precio: 110000, repuestos: true
                 }
             ]
         },
         {
             id: 'notebook',
+            equipo: 'Notebook',
             titulo: 'Notebook',
             bajada: 'Reparaciones, mejoras y limpieza de notebooks.',
             servicios: [
@@ -108,47 +117,47 @@
                     nombre: 'Cambio de componentes',
                     detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
                     variantes: [
-                        { nombre: 'Disco HDD / SSD / NVMe', precio: null, repuestos: true },
-                        { nombre: 'Memoria RAM',            precio: null, repuestos: true },
-                        { nombre: 'Placa Wi-Fi',            precio: null, repuestos: true }
+                        { nombre: 'Disco HDD / SSD / NVMe', precio: 70000, repuestos: true },  // AIFOS
+                        { nombre: 'Memoria RAM',            precio: 70000, repuestos: true },  // AIFOS
+                        { nombre: 'Placa Wi-Fi',            precio: 70000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Cambio de pantalla',
                     detalle: 'Si está rota, rayada o muestra líneas, la reemplazamos por una nueva.',
                     variantes: [
-                        { nombre: 'Pantalla',        precio: null, repuestos: true },
-                        { nombre: 'Pantalla + flex', precio: null, repuestos: true }
+                        { nombre: 'Pantalla',        precio: 102000, repuestos: true },  // AIFOS
+                        { nombre: 'Pantalla + flex', precio: 145000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Cambio de teclado',
                     variantes: [
-                        { nombre: 'Teclado sin soldadura', precio: null, repuestos: true },
-                        { nombre: 'Teclado soldado',       precio: null, repuestos: true }
+                        { nombre: 'Teclado sin soldadura', precio: 59000, repuestos: true },  // AIFOS
+                        { nombre: 'Teclado soldado',       precio: 134000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Cambio de batería',
-                    precio: null, repuestos: true
+                    precio: 59000, repuestos: true  // AIFOS
                 },
                 {
                     nombre: 'Bisagras',
                     detalle: 'Si la tapa se afloja, se cae sola o hace ruido al abrirla.',
-                    precio: null, repuestos: true
+                    precio: 124000, repuestos: true  // AIFOS
                 },
                 {
                     nombre: 'Pin de carga',
                     detalle: 'Si el cargador hace falso contacto o la notebook no carga.',
                     variantes: [
-                        { nombre: 'Sin soldadura', precio: null, repuestos: true },
-                        { nombre: 'Soldado',       precio: null, repuestos: true }
+                        { nombre: 'Sin soldadura', precio: 81000, repuestos: true },  // AIFOS
+                        { nombre: 'Soldado',       precio: 145000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna, pasta térmica nueva y salidas de aire destapadas. Ideal si calienta o hace ruido.',
-                    precio: 60000, desde: true
+                    precio: 60000
                 }
             ]
         },
@@ -162,36 +171,36 @@
                     detalle: 'Sistema limpio, con drivers instalados y cada componente probado.',
                     nota: 'No incluye licencias.',
                     variantes: [
-                        { nombre: 'En el disco actual, sin backup',      precio: null },
-                        { nombre: 'En el disco actual, con backup',      precio: 85000, desde: true },
-                        { nombre: 'En un disco nuevo, sin backup',       precio: null, repuestos: true },
-                        { nombre: 'En un disco nuevo, con backup',       precio: null, repuestos: true }
+                        { nombre: 'En el disco actual, sin backup',      precio: 67000 },  // AIFOS
+                        { nombre: 'En el disco actual, con backup',      precio: 85000 },
+                        { nombre: 'En un disco nuevo, sin backup',       precio: 114000, repuestos: true },  // AIFOS
+                        { nombre: 'En un disco nuevo, con backup',       precio: 144000, repuestos: true }  // AIFOS
                     ]
                 },
                 {
                     nombre: 'Inicialización de equipo nuevo',
                     detalle: 'Configuramos el sistema e instalamos lo necesario para que la uses desde el primer día.',
-                    precio: 60000, desde: true
+                    precio: 60000
                 },
                 {
                     nombre: 'Migración del sistema a SSD',
                     detalle: 'Clonamos tu disco al SSD nuevo sin perder archivos ni configuraciones.',
-                    precio: 85000, desde: true, repuestos: true
+                    precio: 85000, repuestos: true
                 },
                 {
                     nombre: 'Migración de datos',
                     detalle: 'Pasamos tus archivos de un equipo o disco a otro.',
-                    precio: null
+                    precio: 102000  // AIFOS
                 },
                 {
                     nombre: 'Instalación de programas',
                     nota: 'No incluye licencias.',
-                    precio: null
+                    precio: 38000  // AIFOS
                 },
                 {
                     nombre: 'Limpieza de virus y optimización',
                     detalle: 'Sacamos virus, programas que sobran y todo lo que la ralentiza. Ideal si tarda en arrancar o se cuelga.',
-                    precio: 30000, desde: true
+                    precio: 30000
                 },
                 {
                     nombre: 'Recuperación de datos',
@@ -201,12 +210,12 @@
                 },
                 {
                     nombre: 'Problemas de Wi-Fi y red',
-                    precio: null
+                    precio: 59000, porHora: true  // AIFOS
                 },
                 {
                     nombre: 'Impresoras',
                     detalle: 'Instalación y problemas de impresión.',
-                    precio: null
+                    precio: 59000, porHora: true  // AIFOS
                 }
             ]
         }
@@ -272,8 +281,7 @@
             return '<span class="precio-consultar">Consultar</span>';
         if (typeof p.precio !== 'number')
             return '<span class="precio-texto">' + esc(p.precio) + '</span>';
-        return (p.desde ? '<span class="precio-desde">desde</span> ' : '') +
-               plata(p.precio) +
+        return plata(p.precio) +
                (p.porHora ? '<span class="precio-extra"> / hora</span>' : '') +
                (p.repuestos ? '<span class="precio-extra"> + repuestos</span>' : '');
     }
@@ -310,20 +318,45 @@
         }).join('') + '</div>';
     }
 
-    function saltosHTML() {
-        var todos = GRUPOS.concat([PROYECTOS]);
-        return '<div class="precios-saltos-wrap">' +
-                   '<p class="precios-saltos-pregunta">¿Qué equipo es?</p>' +
-                   '<nav class="precios-saltos" aria-label="Grupos de servicios">' + todos.map(function (g) {
-                       return '<a class="filtro-btn" href="#' + g.id + '"><span>' + esc(g.titulo) + '</span></a>';
-                   }).join('') + '</nav>' +
+    /* Grupos que se eligen con el toggle (los que tienen `equipo`). */
+    var EQUIPOS = GRUPOS.filter(function (g) { return g.equipo; });
+
+    /* Qué equipo se muestra al entrar: el del link (#notebook, ?cat=notebook)
+       o, si no dice nada, el primero. */
+    function equipoInicial() {
+        var id = location.hash.slice(1) || CAT_A_GRUPO[normCat()];
+        var elegido = EQUIPOS.filter(function (g) { return g.id === id; })[0];
+        return (elegido || EQUIPOS[0]).id;
+    }
+
+    function toggleHTML(inicial) {
+        return '<div class="equipo-toggle-wrap">' +
+                   '<p class="equipo-pregunta" id="equipo-pregunta">¿Qué equipo es?</p>' +
+                   '<div class="equipo-toggle" role="group" aria-labelledby="equipo-pregunta">' +
+                       EQUIPOS.map(function (g) {
+                           var activo = g.id === inicial;
+                           return '<button type="button" class="filtro-btn' + (activo ? ' active' : '') + '" ' +
+                                      'data-equipo="' + g.id + '" aria-pressed="' + activo + '" aria-controls="' + g.id + '">' +
+                                      '<span>' + esc(g.equipo) + '</span>' +
+                                  '</button>';
+                       }).join('') +
+                   '</div>' +
                '</div>';
+    }
+
+    /* ¿Queda algún precio en null? Solo entonces se explica "Consultar". */
+    function hayConsultar() {
+        return GRUPOS.some(function (g) {
+            return g.servicios.some(function (s) {
+                return (s.variantes || [s]).some(function (p) { return p.precio === null; });
+            });
+        });
     }
 
     function leyendaHTML() {
         return '<p class="precios-leyenda">' +
-                   '<strong>+ repuestos:</strong> el precio es de mano de obra; los repuestos se cobran al costo de compra, sin recargo. ' +
-                   '<strong>Consultar:</strong> escribinos y te pasamos el precio para tu equipo.' +
+                   '<strong>+ repuestos:</strong> el precio es de mano de obra; los repuestos se cobran al costo de compra, sin recargo.' +
+                   (hayConsultar() ? ' <strong>Consultar:</strong> escribinos y te pasamos el precio para tu equipo.' : '') +
                '</p>';
     }
 
@@ -356,8 +389,9 @@
                '</li>';
     }
 
-    function grupoHTML(g) {
-        return '<section class="precio-grupo" id="' + g.id + '" aria-labelledby="titulo-' + g.id + '">' +
+    function grupoHTML(g, inicial) {
+        var oculto = g.equipo && g.id !== inicial ? ' hidden' : '';
+        return '<section class="precio-grupo" id="' + g.id + '" aria-labelledby="titulo-' + g.id + '"' + oculto + '>' +
                    cabeceraHTML(g) +
                    '<ul class="precio-lista">' +
                        g.servicios.map(function (s) { return servicioHTML(s, g); }).join('') +
@@ -395,12 +429,12 @@
                '</section>';
     }
 
-    function html() {
+    function html(inicial) {
         return '<p class="precios-actualizado">Precios actualizados a ' + esc(ACTUALIZADO) + '</p>' +
                destacadosHTML() +
-               saltosHTML() +
+               toggleHTML(inicial) +
                leyendaHTML() +
-               GRUPOS.map(grupoHTML).join('') +
+               GRUPOS.map(function (g) { return grupoHTML(g, inicial); }).join('') +
                proyectosHTML() +
                condicionesHTML();
     }
@@ -410,25 +444,54 @@
     var CAT_A_GRUPO = {
         software: 'software', recuperacion: 'software',
         hardware: 'pc', armado: 'pc', limpieza: 'pc', reparacion: 'pc',
-        notebook: 'notebook',
+        escritorio: 'pc', pc: 'pc', notebook: 'notebook',
         redes: 'proyectos', web: 'proyectos'
     };
 
+    function normCat() {
+        var cat = new URLSearchParams(location.search).get('cat') || '';
+        return cat.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
     function irAlGrupoDeCat() {
         if (location.hash) return;
-        var cat = new URLSearchParams(location.search).get('cat');
-        if (!cat) return;
-        var norm = cat.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-        var id = CAT_A_GRUPO[norm];
+        var id = CAT_A_GRUPO[normCat()];
         var destino = id && document.getElementById(id);
         if (destino) destino.scrollIntoView();
     }
 
+    /* ── Toggle: muestra un equipo y oculta el otro ── */
+    function elegirEquipo(id) {
+        EQUIPOS.forEach(function (g) {
+            var seccion = document.getElementById(g.id);
+            if (seccion) seccion.hidden = g.id !== id;
+        });
+        document.querySelectorAll('.equipo-toggle [data-equipo]').forEach(function (b) {
+            var activo = b.getAttribute('data-equipo') === id;
+            b.classList.toggle('active', activo);
+            b.setAttribute('aria-pressed', String(activo));
+        });
+        // Sin animación de entrada: es respuesta a un click, se ve ya.
+        if (window.FMDReveal) FMDReveal.limpiar(document.getElementById(id));
+        // El link queda apuntando al equipo elegido, por si lo comparten.
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+    }
+
     /* ── Inserción (igual que layout.js) ── */
     var aqui = document.currentScript;
-    var bloque = '<div class="precios">' + html() + '</div>';
+    var bloque = '<div class="precios">' + html(equipoInicial()) + '</div>';
     if (aqui && aqui.parentNode) aqui.insertAdjacentHTML('afterend', bloque);
     else document.body.insertAdjacentHTML('beforeend', bloque);
+
+    document.querySelectorAll('.equipo-toggle [data-equipo]').forEach(function (b) {
+        b.addEventListener('click', function () { elegirEquipo(b.getAttribute('data-equipo')); });
+    });
+
+    /* Un link a #notebook o #pc desde la misma página también cambia el toggle. */
+    window.addEventListener('hashchange', function () {
+        var id = location.hash.slice(1);
+        if (EQUIPOS.some(function (g) { return g.id === id; })) elegirEquipo(id);
+    });
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', irAlGrupoDeCat);
     else irAlGrupoDeCat();

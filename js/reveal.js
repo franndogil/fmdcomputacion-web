@@ -50,7 +50,7 @@
     '.sidebar-card',
     '.cta-panel',
     '.precios-actualizado',
-    '.precios-saltos-wrap',
+    '.equipo-toggle-wrap',
     '.precios-leyenda',
     '.precio-grupo-head',
     '.precios-condiciones'
