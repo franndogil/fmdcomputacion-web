@@ -48,7 +48,11 @@
     '.contact-form',
     '.carousel-section',
     '.sidebar-card',
-    '.cta-panel'
+    '.cta-panel',
+    '.precios-actualizado',
+    '.precios-saltos',
+    '.precio-grupo-head',
+    '.precios-condiciones'
   ];
 
   // Contenedores cuyos hijos se revelan en cascada.
@@ -60,7 +64,10 @@
     '.projects-slider',
     '.projects-grid',
     '.faqs-div',
-    '.proyecto-descripcion'
+    '.proyecto-descripcion',
+    '.precios-destacados',
+    '.precio-lista',
+    '.proyectos-medida'
   ];
 
   var STAGGER = 70;      // ms entre cada hijo
