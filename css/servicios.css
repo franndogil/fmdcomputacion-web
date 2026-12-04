@@ -92,13 +92,6 @@
   padding: .8rem 1.5rem;
   font-size: 1rem;
 }
-.precios-leyenda {
-  font-size: .82rem;
-  color: rgba(255,255,255,0.55);
-  line-height: 1.6;
-  margin-top: -1.5rem;
-}
-.precios-leyenda strong { color: rgba(255,255,255,0.8); }
 /* ── Grupo ── */
 .precio-grupo {
   scroll-margin-top: 110px; /* que el nav fijo no tape el título */

@@ -51,7 +51,6 @@
     '.cta-panel',
     '.precios-actualizado',
     '.equipo-toggle-wrap',
-    '.precios-leyenda',
     '.precio-grupo-head',
     '.precios-condiciones'
   ];

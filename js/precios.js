@@ -344,22 +344,6 @@
                '</div>';
     }
 
-    /* ¿Queda algún precio en null? Solo entonces se explica "Consultar". */
-    function hayConsultar() {
-        return GRUPOS.some(function (g) {
-            return g.servicios.some(function (s) {
-                return (s.variantes || [s]).some(function (p) { return p.precio === null; });
-            });
-        });
-    }
-
-    function leyendaHTML() {
-        return '<p class="precios-leyenda">' +
-                   '<strong>+ repuestos:</strong> el precio es de mano de obra; los repuestos se cobran al costo de compra, sin recargo.' +
-                   (hayConsultar() ? ' <strong>Consultar:</strong> escribinos y te pasamos el precio para tu equipo.' : '') +
-               '</p>';
-    }
-
     function cabeceraHTML(g, extra) {
         return '<div class="precio-grupo-head">' +
                    '<h2 class="precio-grupo-titulo" id="titulo-' + g.id + '">' + esc(g.titulo) + '</h2>' +
@@ -433,7 +417,6 @@
         return '<p class="precios-actualizado">Precios actualizados a ' + esc(ACTUALIZADO) + '</p>' +
                destacadosHTML() +
                toggleHTML(inicial) +
-               leyendaHTML() +
                GRUPOS.map(function (g) { return grupoHTML(g, inicial); }).join('') +
                proyectosHTML() +
                condicionesHTML();
