@@ -86,24 +86,24 @@
                     nombre: 'Combos de actualización',
                     detalle: 'Cambio de procesador y placa madre, con armado, configuración y pruebas.',
                     variantes: [
-                        { nombre: 'Solo procesador',                       precio: 118000, repuestos: true },  // AIFOS
-                        { nombre: 'Procesador + placa madre',              precio: 118000, repuestos: true },  // AIFOS
-                        { nombre: 'Procesador + placa madre + memoria RAM', precio: 118000, repuestos: true }  // AIFOS
+                        { nombre: 'Solo procesador',                       precio: 118000, repuestos: true },  
+                        { nombre: 'Procesador + placa madre',              precio: 118000, repuestos: true },  
+                        { nombre: 'Procesador + placa madre + memoria RAM', precio: 118000, repuestos: true } 
                     ]
                 },
                 {
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna completa y pasta térmica nueva. Ideal si calienta, hace ruido o perdió rendimiento.',
                     variantes: [
-                        { nombre: 'Limpieza + pasta térmica',                   precio: 79000 },  // AIFOS
-                        { nombre: 'Limpieza + pasta térmica + placa de video',  precio: 92000 },  // AIFOS
-                        { nombre: 'Solo placa de video',                        precio: 26000 }  // AIFOS
+                        { nombre: 'Limpieza + pasta térmica',                   precio: 79000 },  
+                        { nombre: 'Limpieza + pasta térmica + placa de video',  precio: 92000 }, 
+                        { nombre: 'Solo placa de video',                        precio: 26000 } 
                     ]
                 },
                 {
                     nombre: 'Armado de PC',
                     detalle: 'Elegimos los componentes según tu uso y presupuesto, y te la entregamos armada y probada.',
-                    precio: 92000, repuestos: true  // AIFOS
+                    precio: 125000, repuestos: true
                 }
             ]
         },
@@ -117,47 +117,47 @@
                     nombre: 'Cambio de componentes',
                     detalle: 'Instalamos la pieza nueva y probamos que todo funcione.',
                     variantes: [
-                        { nombre: 'Disco HDD / SSD / NVMe', precio: 70000, repuestos: true },  // AIFOS
-                        { nombre: 'Memoria RAM',            precio: 70000, repuestos: true },  // AIFOS
-                        { nombre: 'Placa Wi-Fi',            precio: 70000, repuestos: true }  // AIFOS
+                        { nombre: 'Disco HDD / SSD / NVMe', precio: 70000, repuestos: true }, 
+                        { nombre: 'Memoria RAM',            precio: 70000, repuestos: true },  
+                        { nombre: 'Placa Wi-Fi',            precio: 70000, repuestos: true } 
                     ]
                 },
                 {
                     nombre: 'Cambio de pantalla',
                     detalle: 'Si está rota, rayada o muestra líneas, la reemplazamos por una nueva.',
                     variantes: [
-                        { nombre: 'Pantalla',        precio: 102000, repuestos: true },  // AIFOS
-                        { nombre: 'Pantalla + flex', precio: 145000, repuestos: true }  // AIFOS
+                        { nombre: 'Pantalla',        precio: 102000, repuestos: true },  
+                        { nombre: 'Pantalla + flex', precio: 145000, repuestos: true } 
                     ]
                 },
                 {
                     nombre: 'Cambio de teclado',
                     variantes: [
-                        { nombre: 'Teclado sin soldadura', precio: 59000, repuestos: true },  // AIFOS
-                        { nombre: 'Teclado soldado',       precio: 134000, repuestos: true }  // AIFOS
+                        { nombre: 'Teclado sin soldadura', precio: 59000, repuestos: true },  
+                        { nombre: 'Teclado soldado',       precio: 134000, repuestos: true }  
                     ]
                 },
                 {
                     nombre: 'Cambio de batería',
-                    precio: 59000, repuestos: true  // AIFOS
+                    precio: 59000, repuestos: true  
                 },
                 {
                     nombre: 'Bisagras',
                     detalle: 'Si la tapa se afloja, se cae sola o hace ruido al abrirla.',
-                    precio: 124000, repuestos: true  // AIFOS
+                    precio: 124000, repuestos: true 
                 },
                 {
                     nombre: 'Pin de carga',
                     detalle: 'Si el cargador hace falso contacto o la notebook no carga.',
                     variantes: [
-                        { nombre: 'Sin soldadura', precio: 81000, repuestos: true },  // AIFOS
-                        { nombre: 'Soldado',       precio: 145000, repuestos: true }  // AIFOS
+                        { nombre: 'Sin soldadura', precio: 81000, repuestos: true },
+                        { nombre: 'Soldado',       precio: 145000, repuestos: true }  
                     ]
                 },
                 {
                     nombre: 'Limpieza y mantenimiento',
                     detalle: 'Limpieza interna, pasta térmica nueva y salidas de aire destapadas. Ideal si calienta o hace ruido.',
-                    precio: 79000  // AIFOS
+                    precio: 79000  
                 }
             ]
         },
